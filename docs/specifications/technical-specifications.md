@@ -2,6 +2,8 @@
 
 **Status:** Initial specification based on the approved PRD and follow-up decisions. Product requirements and proposed implementation choices are separated below. Detailed clinical and operational workflows remain subject to domain review.
 
+**Authorization status:** The [authorization matrix](authorization-matrix.md) records the product owner approved deny-by-default baseline. Hospital stakeholder validation is still required before adding module-specific role grants.
+
 ## 1. Confirmed Requirements and Proposed Technical Decisions
 
 ### Confirmed requirements
@@ -138,7 +140,7 @@ For `PATCH` and `POST` workflow bodies, accept only fields relevant to that oper
 - Password reset tokens must be random, single-use, short-lived, stored hashed, and invalidated after successful reset. Reset request responses must not reveal whether an email exists.
 - Protect cookie-authenticated state changes against CSRF; rate-limit sign-in and reset endpoints; use generic invalid-credential responses.
 - Authorize every API request by role, hospital scope, and record relationship. Patient access is restricted to their own account and records at that hospital. Super Admin can manage hospital/platform configuration but cannot query clinical records, encounters, lab results, prescriptions, or patient-level reports.
-- Hospital Admin manages users and configuration only within their hospital. Doctor/Staff permissions should be assigned by a documented module/action matrix; default to least privilege. That detailed matrix is an open product decision.
+- Hospital Admin manages staff accounts within their hospital. The [authorization matrix](authorization-matrix.md) records current grants, default-deny rules, and role/action decisions that need stakeholder approval. Doctor and Staff permissions require explicit module/action assignments; default to least privilege.
 
 ## 6. Database Entities and Relationships
 
