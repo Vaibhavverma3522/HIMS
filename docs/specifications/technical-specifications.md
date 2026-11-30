@@ -2,7 +2,7 @@
 
 **Status:** Initial specification based on the approved PRD and follow-up decisions. Product requirements and proposed implementation choices are separated below. Detailed clinical and operational workflows remain subject to domain review.
 
-**Authorization status:** The [authorization matrix](authorization-matrix.md) records the product owner approved deny-by-default baseline. Hospital stakeholder validation is still required before adding module-specific role grants.
+**Authorization status:** DEC-001 is complete. The [authorization matrix](authorization-matrix.md) records the product owner approved deny-by-default baseline. Review module-specific role grants with hospital stakeholders before adding them.
 
 ## 1. Confirmed Requirements and Proposed Technical Decisions
 

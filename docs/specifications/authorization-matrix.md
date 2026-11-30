@@ -1,6 +1,6 @@
 # Who can access HIMS data and actions?
 
-**Status:** Product owner approved the default-deny baseline on 2026-11-30. Hospital stakeholder validation of role assignments remains outstanding. Unassigned role/action pairs are denied until stakeholders approve an explicit grant.
+**Status:** DEC-001 complete. The product owner approved this default-deny baseline on 2026-11-30. Unassigned role/action pairs remain denied; adding module-specific grants requires separate stakeholder approval.
 
 ## Purpose and rules
 
@@ -58,9 +58,9 @@ Use these scenarios to derive policy and API tests for each endpoint family:
 - Public authentication and health responses reveal no account existence, credentials, session details, database details, or patient data.
 - Dashboard and report tests verify approved fields, tenant scope, role scope, and protections against patient identification in small cohorts.
 
-## Items for hospital stakeholder validation
+## Future access expansion review
 
-The product owner approved the deny-by-default baseline. Review these operational needs before granting additional access:
+These operational questions do not block DEC-001. Resolve them with hospital stakeholders before granting additional access:
 
 - Which Doctor and Staff assignments may read, create, update, or administer each module's records?
 - May Hospital Admins read patient profiles, appointments, clinical records, admissions, laboratory records, inventory, invoices, or reports? For each allowed action, what operational need and scope apply?
