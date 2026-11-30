@@ -2,6 +2,8 @@
 
 **Status:** Initial specification based on the approved PRD and follow-up decisions. Product requirements and proposed implementation choices are separated below. Detailed clinical and operational workflows remain subject to domain review.
 
+**Operations status:** DEC-003 is documented for product, operations, and qualified legal review in [operations-and-security.md](operations-and-security.md). Unresolved targets, provider decisions, and owner assignments remain launch blockers; no legal compliance or production-readiness claim is made.
+
 ## 1. Confirmed Requirements and Proposed Technical Decisions
 
 ### Confirmed requirements
@@ -202,6 +204,7 @@ Use HTTP statuses consistently: `400` malformed request, `401` unauthenticated, 
 - Minimize PHI returned by endpoints and avoid PHI in URLs, analytics, application logs, error messages, and audit metadata.
 - Record security-relevant access and mutations; protect audit logs from alteration by normal application users.
 - Define backup retention, recovery objectives, access review, data retention/deletion, incident response, and applicable India-specific compliance controls before production. These values and legal obligations are not established by the PRD.
+- Track operational targets, assigned owners, qualified India privacy/legal review, and restore acceptance evidence in the [operations and security specification](operations-and-security.md).
 - Super Admin endpoints must not expose patient-level clinical data or patient-level aggregate reports that could reveal it.
 
 ## 10. Frontend State Management
