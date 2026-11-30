@@ -78,6 +78,8 @@ The stated MVP success criterion is that all listed workflows work for multiple 
 
 **Open questions:** define detailed workflows and permission rules for each module; patient identity matching and duplicate-account handling; appointment rules (such as slot duration, no-shows, and booking limits); billing and refund/adjustment rules; report contents; data retention and patient consent; expected scale and availability; backup retention and recovery targets; and the specific Indian regulatory and operational requirements that apply.
 
+Operational and launch decisions are tracked in [operations-and-security.md](docs/specifications/operations-and-security.md). Vaibhav is assigned as Product Owner and Operations Owner; open targets and unassigned specialist roles remain launch blockers until approved. The document does not claim legal compliance or production readiness.
+
 ## 10. Acceptance Criteria
 
 - Multiple hospitals can be configured on the platform.
