@@ -2,7 +2,7 @@
 
 **Status:** Initial specification based on the approved PRD and follow-up decisions. Product requirements and proposed implementation choices are separated below. Detailed clinical and operational workflows remain subject to domain review.
 
-**Operations status:** DEC-003 is documented for product, operations, and qualified legal review in [operations-and-security.md](operations-and-security.md). Unresolved targets, provider decisions, and owner assignments remain launch blockers; no legal compliance or production-readiness claim is made.
+**Operations status:** DEC-003 is documented for product, operations, and qualified legal review in [operations-and-security.md](operations-and-security.md). Vaibhav is assigned as Product Owner and Operations Owner. Unresolved targets, provider decisions, and unassigned specialist roles remain launch blockers; no legal compliance or production-readiness claim is made.
 
 ## 1. Confirmed Requirements and Proposed Technical Decisions
 
