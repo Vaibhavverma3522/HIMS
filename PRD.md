@@ -78,6 +78,8 @@ The stated MVP success criterion is that all listed workflows work for multiple 
 
 **Open questions:** define detailed workflows and permission rules for each module; patient identity matching and duplicate-account handling; appointment rules (such as slot duration, no-shows, and booking limits); billing and refund/adjustment rules; report contents; data retention and patient consent; expected scale and availability; backup retention and recovery targets; and the specific Indian regulatory and operational requirements that apply.
 
+The [module workflow specification](docs/specifications/workflows.md) is approved as the workflow baseline. Its proposed decisions and unresolved fields, statuses, transitions, role grants, and report definitions still require explicit approval or deferral before implementation.
+
 ## 10. Acceptance Criteria
 
 - Multiple hospitals can be configured on the platform.
