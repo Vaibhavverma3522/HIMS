@@ -6,6 +6,8 @@
 
 **Authorization status:** DEC-001 is complete. The [authorization matrix](authorization-matrix.md) records the product owner approved deny-by-default baseline. Review module-specific role grants with hospital stakeholders before adding them.
 
+**Workflow status:** The DEC-002 [workflow specification](workflows.md) is approved as the workflow baseline. Proposed and TBD rules require explicit approval or deferral before implementation.
+
 ## 1. Confirmed Requirements and Proposed Technical Decisions
 
 ### Confirmed requirements
@@ -238,6 +240,7 @@ No test framework is selected. The implementation team should select a minimal f
 
 ## 13. Decisions Still Needed Before Implementation
 
+- Approval or explicit later-release deferral of the remaining decisions in the [workflow specification](workflows.md), including module fields, statuses, transitions, validation rules, report definitions, and scenarios.
 - Detailed role-to-module/action permission matrix.
 - Appointment slot length, cancellation cutoff, booking limits, and no-show behavior.
 - Patient identity/profile fields, duplicate detection, and account recovery support contact policy.

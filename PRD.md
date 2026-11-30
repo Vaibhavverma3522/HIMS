@@ -80,6 +80,8 @@ The stated MVP success criterion is that all listed workflows work for multiple 
 
 Operational and launch decisions are tracked in [operations-and-security.md](docs/specifications/operations-and-security.md). Vaibhav is assigned as Product Owner and Operations Owner; open targets and unassigned specialist roles remain launch blockers until approved. The document does not claim legal compliance or production readiness.
 
+The [module workflow specification](docs/specifications/workflows.md) is approved as the workflow baseline. Its proposed decisions and unresolved fields, statuses, transitions, role grants, and report definitions still require explicit approval or deferral before implementation.
+
 ## 10. Acceptance Criteria
 
 - Multiple hospitals can be configured on the platform.
