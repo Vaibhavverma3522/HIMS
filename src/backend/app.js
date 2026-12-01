@@ -1,18 +1,21 @@
-import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import express from "express";
+import { loadConfig } from "./config/index.js";
+import { requestIdMiddleware } from "./middleware/request-id.js";
+import { createHealthRouter } from "./routes/health.js";
 
-export function createApp() {
+export function createApp({ databaseHealthCheck, logDatabaseHealthFailure } = {}) {
   const app = express();
 
-  app.use((request, response) => {
-    const requestId = request.id ?? randomUUID();
+  app.use(requestIdMiddleware);
+  app.use("/health", createHealthRouter({ databaseHealthCheck, logDatabaseHealthFailure }));
 
+  app.use((request, response) => {
     response.status(404).json({
       error: {
         code: "NOT_FOUND",
         message: "The requested resource was not found.",
-        requestId
+        requestId: request.id
       }
     });
   });
@@ -21,8 +24,8 @@ export function createApp() {
 }
 
 function startServer() {
+  const { port } = loadConfig();
   const app = createApp();
-  const port = Number(process.env.PORT ?? 3000);
 
   app.listen(port, () => {
     process.stdout.write(`HIMS API listening on port ${port}\n`);
