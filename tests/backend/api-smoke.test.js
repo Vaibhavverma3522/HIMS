@@ -19,6 +19,7 @@ test("the API app starts and accepts an HTTP request", async () => {
     assert.equal(body.error.code, "NOT_FOUND");
     assert.equal(body.error.message, "The requested resource was not found.");
     assert.equal(typeof body.error.requestId, "string");
+    assert.equal(response.headers.get("x-request-id"), body.error.requestId);
   } finally {
     await new Promise((resolve, reject) => {
       server.close((error) => (error ? reject(error) : resolve()));
