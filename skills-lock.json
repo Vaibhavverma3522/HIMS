@@ -8,6 +8,13 @@
       "skillPath": "skills/deploy-to-vercel/SKILL.md",
       "computedHash": "66b99dfa063b1c405155e9bffd99c04ca3e312e81b168d540b757bb194b7400a"
     },
+    "neon-postgres": {
+      "source": "sickn33/agentic-awesome-skills",
+      "commit": "4c928aef109485c9312339490e61ab2da4d42285",
+      "sourceType": "github",
+      "skillPath": "skills/neon-postgres/SKILL.md",
+      "computedHash": "fbd6e685fc57ed3c4b4410b955c04d67a37fd62555828364414dedc2a7741bad"
+    },
     "nodejs-express-server": {
       "source": "aj-geddes/useful-ai-prompts",
       "commit": "3f5182cfd739fc113f4af5244a1cf342ad7f7911",

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This roadmap breaks the approved PRD, technical specifications, and reviewed architecture into small increments. It plans a React web application, an Express modular monolith, and a shared PostgreSQL database with hospital-scoped records. It does not authorize or begin implementation.
+This roadmap breaks the approved PRD, technical specifications, and reviewed architecture into small increments. It plans a React web application, an Express modular monolith, and a shared Neon PostgreSQL database with hospital-scoped records. Database provider and connection conventions are recorded in [ADR-004](decisions/adr-004-neon-postgresql.md). Implementation is underway on `feature/db-001-core-schema-migrations`; task status is tracked in [TASKS.md](TASKS.md).
 
-The repository currently has no application source, package manifest, or test runner. Early tasks establish these foundations. Expected source paths follow the reviewed architecture and can be adjusted once the scaffold exists.
+The repository now has the React/Express workspace, package manifests, Node test runner, runtime health checks, and an initial PostgreSQL schema migration. `DB-001` and `DB-003` track the remaining database verification; expected paths in older cards should be read against the existing scaffold.
 
 ## Delivery Principles
 
@@ -24,7 +24,7 @@ Complete `DEC-001` through `DEC-003`. The PRD leaves role permissions, module wo
 
 ### M1 — Establish application and data foundations
 
-Complete `FOUND-001`, `FOUND-002`, `DB-001`, and `DB-002`. The result is a runnable React/Express application with PostgreSQL migrations, health checks, and enforced hospital-scoped persistence patterns.
+Complete `FOUND-001`, `FOUND-002`, `DB-001`, `DB-003`, and `DB-002`. The result is a runnable React/Express application with Neon-compatible connection configuration, PostgreSQL migrations, database-backed readiness, and enforced hospital-scoped persistence patterns. `DB-001` and `DB-003` remain in progress until the configured non-production database verification is recorded.
 
 ### M2 — Identity, authorization, and audit
 
@@ -58,6 +58,7 @@ flowchart TD
   F1[FOUND-001: scaffold]
   F2[FOUND-002: runtime foundation]
   DB1[DB-001: core schema]
+  DB3[DB-003: Neon connection/config verification]
   DB2[DB-002: tenant data access]
   AUTH[AUTH-001 to AUTH-003 and AUD-001]
   UI[UI-001: shared frontend]
@@ -73,7 +74,7 @@ flowchart TD
   QA[QA-001]
   REL[REL-001]
 
-  DEC --> F1 --> F2 --> DB1 --> DB2 --> AUTH
+  DEC --> F1 --> F2 --> DB1 --> DB3 --> DB2 --> AUTH
   AUTH --> UI
   UI --> ADMIN
   ADMIN --> APT
@@ -112,6 +113,7 @@ Tasks may be parallelized only after their dependencies are complete and their i
 - Do not implement each module's statuses or financial rules before its relevant outcomes are captured in `DEC-002`.
 - Do not expose patient records, dashboards, or reports until their role scope and Super Admin restrictions are covered by tests.
 - Do not call the application production-ready until a backup restore is demonstrated and the security/regulatory review gate in `REL-001` is documented.
+- Do not verify by running migrations against the production Neon branch. Use a dedicated disposable branch/database and retain the result; do not claim Neon connectivity until a real non-production connection succeeds.
 
 ## Definition of Project Completion
 

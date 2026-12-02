@@ -47,6 +47,18 @@ test("readiness reports database availability", async () => {
   });
 });
 
+test("readiness performs a database query when given the application pool", async () => {
+  const queries = [];
+  await withServer(
+    createApp({ databasePool: { query: async (sql) => queries.push(sql) } }),
+    async (baseUrl) => {
+      const response = await fetch(`${baseUrl}/health/ready`);
+      assert.equal(response.status, 200);
+      assert.deepEqual(queries, [{ text: "SELECT 1", query_timeout: 3_000 }]);
+    }
+  );
+});
+
 test("readiness fails safely when the database is unavailable", async () => {
   await withServer(createApp(), async (baseUrl) => {
     const response = await fetch(`${baseUrl}/health/ready`);
