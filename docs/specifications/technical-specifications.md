@@ -50,6 +50,8 @@
 
 - Implement Express routes, request validation, authentication middleware, role authorization, tenant scoping, and a centralized error handler.
 - Derive the user's hospital scope from the authenticated session and membership. Never trust a client-supplied `hospitalId` for an authenticated hospital action without checking membership.
+- Build tenant data-access context only from validated server-side authenticated hospital session state, and route hospital-owned reads and writes through the shared tenant data-access module. The module accepts only contexts issued by its factory, supplies `hospital_id` from that context in every statement, and rejects attempts to supply it as data. Never pass request body or query values as authenticated session state. Add tenant tables to its allowlist only as those tables are implemented. Existing patient-to-account relationships use a composite `(user_account_id, hospital_id)` foreign key to reject cross-hospital associations.
+- PostgreSQL row-level security is not enabled for the MVP at this stage. Revisit it alongside a security review and a defined transaction/connection context strategy.
 - For patient sign-up, accept a hospital identifier and create a hospital-scoped account only after verifying that the hospital is active. Email uniqueness is per hospital; the same email may be used for separate accounts at different hospitals.
 - Enforce workflow invariants and access checks in services/database operations, not only in React.
 - Use database transactions for multi-record changes, and return success only after the transaction commits.
