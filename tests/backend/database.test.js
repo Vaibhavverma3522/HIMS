@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createMigrationPool } from "../../src/backend/database/connection.js";
 import { migrateDown, migrateUp } from "../../src/backend/database/migrate.js";
+import { createTenantContext } from "../../src/backend/database/tenant-context.js";
+import { createTenantDataAccess } from "../../src/backend/shared/data-access.js";
 
 const testDatabaseUrl = process.env.HIMS_TEST_DATABASE_URL;
 
@@ -90,6 +92,14 @@ test(
         patientRole.rows[0].id
       ]);
       await pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalBId, accountB]);
+      const tenantAccess = createTenantDataAccess(pool);
+      const hospitalAContext = createTenantContext({ scopeType: "hospital", hospitalId: hospitalAId, userAccountId: accountA });
+      const hospitalBPatient = await pool.query("SELECT id FROM patient WHERE hospital_id = $1", [hospitalBId]);
+      assert.equal(await tenantAccess.findById(hospitalAContext, "patient", hospitalBPatient.rows[0].id), null);
+      assert.equal(await tenantAccess.updateById(hospitalAContext, "patient", hospitalBPatient.rows[0].id, {
+        user_account_id: accountA
+      }), null);
+      assert.equal(await tenantAccess.deleteById(hospitalAContext, "patient", hospitalBPatient.rows[0].id), null);
       await assert.rejects(
         () =>
           pool.query("DELETE FROM user_role WHERE user_account_id = $1 AND role_id = $2", [

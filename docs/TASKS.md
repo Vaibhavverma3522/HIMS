@@ -95,6 +95,7 @@ These cards track implementation work and its verification. Do not treat a task 
 
 ### DB-002 — Implement tenant-aware data access conventions
 
+- **Status:** In progress. The tenant-context factory and shared patient data-access layer are implemented and unit-tested; the test suite passes (18 passed, 1 database integration test skipped because `HIMS_TEST_DATABASE_URL` was unset), and the frontend build passes. The disposable-database test includes cross-tenant read/write checks but was not executed in this verification. Remaining: verify session-derived scope at the first protected route and use this access pattern from the first protected feature before marking the task complete.
 - **Objective:** Provide shared, reviewable patterns that make hospital scope mandatory for tenant queries.
 - **Requirements addressed:** Hospital data isolation across every module; composite relationship constraints.
 - **Dependencies:** `DB-001`, `FOUND-002`, `DB-003`.
