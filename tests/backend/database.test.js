@@ -72,14 +72,14 @@ test(
         (error) => error.code === "23503"
       );
 
+      await assert.rejects(
+        () => pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalBId, accountA]),
+        (error) => error.code === "23503"
+      );
       await pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalAId, accountA]);
       await assert.rejects(
         () => pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalAId, accountA]),
         (error) => error.code === "23505"
-      );
-      await assert.rejects(
-        () => pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalBId, accountA]),
-        (error) => error.code === "23503"
       );
       await assert.rejects(
         () => pool.query("INSERT INTO patient (hospital_id, user_account_id) VALUES ($1, $2)", [hospitalBId, accountB]),

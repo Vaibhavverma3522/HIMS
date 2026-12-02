@@ -68,7 +68,7 @@ These cards track implementation work and its verification. Do not treat a task 
 
 ### DB-001 — Add core hospital and account schema migrations
 
-- **Status:** In progress. Migration runner, initial schema, and integration coverage for account scope, hospital email uniqueness, patient-role/profile consistency, and rollback are present on `feature/db-001-core-schema-migrations`. On 2026-12-02, `npm test` passed (15 passed, 1 database integration test skipped) and `npm run build` passed. Disposable database integration execution remains pending because `HIMS_TEST_DATABASE_URL` is not configured.
+- **Status:** Complete. On 2026-12-02, the migration integration test applied and rolled back the core identity schema against the configured disposable test database, verifying account scope, hospital email uniqueness, patient-role/profile consistency, cross-hospital relationship rejection, and rollback. The cross-hospital assertion runs before creating the valid profile so it exercises the composite foreign key directly. `npm test` passed (16/16) and `npm run build` passed.
 
 - **Objective:** Establish migration-managed tenant, account, role, and patient identity tables.
 - **Requirements addressed:** Multiple hospitals, separate patient accounts per hospital, roles, platform-scoped Super Admin.
