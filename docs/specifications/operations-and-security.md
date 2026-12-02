@@ -34,11 +34,13 @@ Do not infer these values from the PostgreSQL implementation choice or an exampl
 
 **Confirmed:** cloud hosting is preferred. HTTPS is required, and the technical specification requires encryption for database connections and backups and provider-supported encryption at rest.
 
-**Decision required:** select a hosting provider and region, or document the criteria and owner for selecting them. No provider or region is approved by this specification.
+**Database provider decision:** Neon PostgreSQL is selected by [ADR-004](../decisions/adr-004-neon-postgresql.md). This selects the database service only; it does not select an application host or approve a Neon project region. The application hosting provider and region, and the Neon project region, remain launch-blocking decisions pending qualified review.
+
+**Decision required:** select an application hosting provider and approve the Neon project region, or document the criteria and owner for selecting them. No region is approved by this specification.
 
 **Proposed selection criteria:**
 
-- The provider supports the approved database, backup, restore, and health-check requirements.
+- The application host and Neon service support the approved database, backup, restore, and health-check requirements.
 - The selected region and any data transfers satisfy the outcome of qualified legal and hospital review.
 - The deployment supports HTTPS, encrypted database connections, encrypted backups, secret management, and documented access controls.
 - The provider's operational commitments and recovery capabilities can meet approved service and recovery targets.
@@ -47,7 +49,7 @@ Do not infer these values from the PostgreSQL implementation choice or an exampl
 
 ## Backup, recovery, and restore acceptance
 
-**Confirmed:** the system must back up data regularly. The PRD leaves frequency, retention, and recovery targets open. The technical specification requires encrypted backups. The PostgreSQL skill guidance calls for demonstrated recovery rather than treating backup completion as proof of recoverability.
+**Confirmed:** the system must back up data regularly. The PRD leaves frequency, retention, and recovery targets open. The technical specification requires encrypted backups. Neon is the selected database provider, but no backup schedule, retention, recovery target, or restore procedure is approved by that choice. Demonstrate recovery rather than treating backup completion as proof of recoverability.
 
 **Decision required:** approve backup frequency, retention, RPO, RTO, backup location/region, encryption and key ownership, monitoring owner, and the recovery procedure. Vaibhav, as Operations Owner, must document how the selected approach restores a consistent database and any required recovery logs.
 

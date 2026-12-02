@@ -1,6 +1,6 @@
 # HIMS Implementation Task Cards
 
-These cards describe planned implementation work only. Do not treat a task as permission to skip the review gate in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Paths are expected locations from the reviewed architecture; confirm exact naming when the application scaffold is created. No framework, ORM, or test package is mandated by these cards.
+These cards track implementation work and its verification. Do not treat a task as permission to skip the review gate in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Paths are expected locations from the reviewed architecture; adapt them to the existing scaffold. The database uses Neon PostgreSQL, the `pg` driver, and SQL migrations per [ADR-004](decisions/adr-004-neon-postgresql.md).
 
 ## M0 — Resolve Implementation Gates
 
@@ -68,6 +68,8 @@ These cards describe planned implementation work only. Do not treat a task as pe
 
 ### DB-001 — Add core hospital and account schema migrations
 
+- **Status:** In progress. Migration runner, initial schema, and integration coverage for account scope, hospital email uniqueness, patient-role/profile consistency, and rollback are present on `feature/db-001-core-schema-migrations`. On 2026-12-02, `npm test` passed (15 passed, 1 database integration test skipped) and `npm run build` passed. Disposable database integration execution remains pending because `HIMS_TEST_DATABASE_URL` is not configured.
+
 - **Objective:** Establish migration-managed tenant, account, role, and patient identity tables.
 - **Requirements addressed:** Multiple hospitals, separate patient accounts per hospital, roles, platform-scoped Super Admin.
 - **Dependencies:** `FOUND-001`, `DEC-001`, `DEC-002` for selected profile fields.
@@ -78,11 +80,24 @@ These cards describe planned implementation work only. Do not treat a task as pe
 - **Potential risks:** Incorrect account scope makes identity and tenant boundaries difficult to change; profile fields may change after workflow review.
 - **Definition of done:** Schema is documented, migration-tested, and approved before feature tables are added.
 
+### DB-003 — Configure and verify Neon PostgreSQL connections
+
+- **Status:** In progress. On 2026-12-01 a read-only connection to the configured Neon endpoint succeeded (database `neondb`, PostgreSQL 18.7); `SELECT 1` and API readiness passed. The expected migration/schema tables were absent, and no migration was run. On 2026-12-02, automated connection/readiness tests and the frontend build passed; disposable-database migration execution remains pending because `HIMS_TEST_DATABASE_URL` is not configured.
+- **Objective:** Configure the API and migration runner for Neon without changing the `pg` driver, SQL migrations, or schema.
+- **Requirements addressed:** Encrypted database connections, safe environment configuration, reliable health checks, controlled migrations.
+- **Dependencies:** `FOUND-002`, `DB-001`, and ADR-004.
+- **Files expected:** `src/backend/database/connection.js`; `src/backend/config/`; `src/backend/routes/health.js`; `.env.example`; `README.md`; connection and readiness tests.
+- **Implementation steps:** Validate PostgreSQL URLs and TLS for remote hosts; use `DATABASE_URL` with Neon's pooled endpoint for application requests; use `DATABASE_MIGRATION_URL` with its direct endpoint for advisory-lock migrations; bound API pool size and connection timeouts; wire readiness to `SELECT 1`; document backend-only secret configuration and prohibit tests on production.
+- **Acceptance criteria:** Invalid or insecure remote URLs fail before listening; Neon application URLs must use the pooled endpoint; application pool limits are validated; migration pool rejects a Neon `-pooler` endpoint; liveness remains independent of the database; readiness runs a query and reports no secrets or server details; migrations succeed on an explicitly disposable non-production Neon branch or compatible disposable PostgreSQL instance.
+- **Testing requirements:** Unit tests cover URL validation, TLS, pool bounds, and direct-versus-pooled endpoint selection; health tests cover actual query wiring and safe failure; integration verification is recorded without using the production branch.
+- **Potential risks:** An incorrect URL or instance budget can exhaust database connections; running migrations on a production branch can alter or remove schema objects.
+- **Definition of done:** Automated checks pass, non-production connectivity and migration results are recorded, and operational instructions are reviewed. This task does not authorize production migration or deployment.
+
 ### DB-002 — Implement tenant-aware data access conventions
 
 - **Objective:** Provide shared, reviewable patterns that make hospital scope mandatory for tenant queries.
 - **Requirements addressed:** Hospital data isolation across every module; composite relationship constraints.
-- **Dependencies:** `DB-001`, `FOUND-002`.
+- **Dependencies:** `DB-001`, `FOUND-002`, `DB-003`.
 - **Files expected:** `src/backend/database/tenant-context.*`; `src/backend/shared/data-access.*`; database tests; `docs/specifications/technical-specifications.md` updates if needed.
 - **Implementation steps:** Define authenticated tenant context; require tenant scope in feature data-access calls; add composite keys/foreign keys for tenant-owned relationships; index foreign keys and planned tenant lookups; decide whether PostgreSQL row-level security is in MVP after a security review.
 - **Acceptance criteria:** A tenant query cannot execute without explicit scope; cross-tenant foreign-key associations fail; no client-provided hospital ID silently overrides session scope.
@@ -313,6 +328,7 @@ These cards describe planned implementation work only. Do not treat a task as pe
 - **Dependencies:** `FOUND-002`, `DEC-003`; can start before feature completion.
 - **Files expected:** `deploy/` or selected platform configuration; `.env.example`; `docs/operations/deployment.md`; `docs/operations/backup-restore.md`.
 - **Implementation steps:** Choose hosting based on approved target; configure HTTPS and secure headers; store secrets outside source; configure database backups and retention; document restore steps; expose health checks to deployment platform.
+- **Neon-specific steps:** Store `DATABASE_URL` and `DATABASE_MIGRATION_URL` only as backend secrets; use pooled URL for runtime and direct URL for migrations; retain the approved Neon project region only after DEC-003 review; document provider backup/PITR settings and a tested restore procedure against approved recovery targets.
 - **Acceptance criteria:** Deployment is repeatable; TLS is required; secrets are not committed; a backup restore meets approved recovery targets; health checks reveal no sensitive details.
 - **Testing requirements:** Deployment smoke test, HTTPS/header check, backup restore drill, and configuration secret scan.
 - **Potential risks:** Provider limits may conflict with target region or privacy review; backups can be unusable until restore is tested.

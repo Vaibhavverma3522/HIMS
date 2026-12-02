@@ -2,11 +2,11 @@
 
 ## Project Structure & Module Organization
 
-This checkout currently contains agent resources rather than application code. `.agents/skills/` holds skill directories and their instructions, references, scripts, and supporting files; `skills-lock.json` records the skill setup. There are no source, test, or asset directories yet. Keep each skill's supporting material within its own directory. If application code is introduced, use clear top-level directories such as `src/`, `tests/`, and `assets/` and update this guide to describe them.
+The application is an npm workspace: `src/frontend/` contains the React client, `src/backend/` contains the Express API and PostgreSQL database code, and `tests/backend/` contains Node's built-in test suite. Project docs and specifications are under `docs/`; `.agents/skills/` contains project skills and `skills-lock.json` records their setup. SQL migrations live in `src/backend/database/migrations/`.
 
 ## Build, Test, and Development Commands
 
-No build system, package manifest, or test runner is configured. There are no repository-specific run or test commands at present. When adding executable code, include the relevant manifest and document reproducible setup, build, and test commands here; do not assume a global tool installation.
+Use Node.js 26.13.x and npm. From the repository root, run `npm install`, `npm run dev:frontend`, `npm run dev:backend`, `npm run build`, and `npm test` as appropriate. Database integration tests require an explicitly configured disposable `HIMS_TEST_DATABASE_URL`; without it, the migration integration test is skipped. See `README.md` for Neon environment setup and migration commands.
 
 ## Coding Style & Naming Conventions
 
@@ -14,7 +14,7 @@ Follow the conventions of the file type and the surrounding skill. Use descripti
 
 ## Testing Guidelines
 
-There is currently no test suite or coverage requirement. For changes to scripts or future application code, add focused tests alongside the chosen test framework and document the command needed to run them. For documentation-only changes, check links and ensure referenced paths and commands exist.
+Add focused tests with application changes and document commands. Run `npm test` and `npm run build` for relevant changes. Do not claim a live Neon connection unless a real connection check succeeded. The migration integration test applies and rolls back schema objects; only run it against a disposable test database, never a production branch.
 
 ## Commit & Pull Request Guidelines
 
@@ -22,7 +22,7 @@ This repository has no commit history yet, so no established commit-message conv
 
 ## Security & Configuration
 
-Do not commit credentials, tokens, or machine-specific configuration. Keep secrets in environment variables or an approved secret store, and avoid including sensitive values in examples or logs.
+Do not commit credentials, tokens, or machine-specific configuration. Keep database URLs and other secrets in `.env` locally or an approved backend secret store; never expose them to frontend variables or logs. `DATABASE_URL` is the Neon pooled application URL and remote PostgreSQL URLs must use `sslmode=verify-full`. `DATABASE_MIGRATION_URL` is a direct, unpooled URL for migrations because the migration runner uses session-level advisory locks. Local loopback PostgreSQL URLs may omit TLS. Keep `DB_POOL_MAX` bounded to 1–20 and budget its value across service instances. Use the migration CLI only against an explicitly selected development/test database until production rollout is approved. Review both `up` and destructive `down` SQL before execution; do not run production migrations or destructive database operations without explicit user approval. Neon provider decision and connection workflow are recorded in [ADR-004](docs/decisions/adr-004-neon-postgresql.md).
 
 ## Git and Branch Management Policy
 

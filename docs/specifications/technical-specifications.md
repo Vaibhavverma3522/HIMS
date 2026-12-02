@@ -2,7 +2,7 @@
 
 **Status:** Initial specification based on the approved PRD and follow-up decisions. Product requirements and proposed implementation choices are separated below. Detailed clinical and operational workflows remain subject to domain review.
 
-**Operations status:** DEC-003 is documented for product, operations, and qualified legal review in [operations-and-security.md](operations-and-security.md). Vaibhav is assigned as Product Owner and Operations Owner. Unresolved targets, provider decisions, and unassigned specialist roles remain launch blockers; no legal compliance or production-readiness claim is made.
+**Operations status:** DEC-003 is documented for product, operations, and qualified legal review in [operations-and-security.md](operations-and-security.md). Vaibhav is assigned as Product Owner and Operations Owner. Neon is selected for the database; application hosting, project region, targets, and unassigned specialist roles remain launch blockers. No legal compliance or production-readiness claim is made.
 
 **Authorization status:** DEC-001 is complete. The [authorization matrix](authorization-matrix.md) records the product owner approved deny-by-default baseline. Review module-specific role grants with hospital stakeholders before adding them.
 
@@ -25,6 +25,11 @@
 
 - Provide a versioned JSON REST API under `/api/v1`.
 - Use a shared PostgreSQL database with `hospital_id` on all hospital-owned records. Enforce tenant scope in backend authorization and database relationships.
+- Use Neon PostgreSQL as the cloud database provider. The backend uses the existing `pg` driver, explicit SQL migrations, and the schema in `src/backend/database/migrations/`; this decision does not add an ORM or change the schema. See [ADR-004](../decisions/adr-004-neon-postgresql.md).
+- Configure `DATABASE_URL` with Neon's TLS-required pooled endpoint for API traffic and `DATABASE_MIGRATION_URL` with the direct endpoint for migrations. Neon's pooler uses transaction mode; the migration runner's session advisory lock therefore requires a direct connection. Preserve the connection string's `channel_binding=require` option when present; the `pg` client enables its SCRAM channel-binding support for such URLs when the server offers it. Local loopback PostgreSQL may be used for development. URLs are backend secrets and must not be exposed to frontend code.
+- Configure the `pg` application pool with a bounded per-process maximum (`DB_POOL_MAX`, default 5, allowed 1–20), idle timeout, connection timeout, and keepalive. Budget the aggregate maximum across deployment instances. The migration pool has a single connection. Use `sslmode=verify-full` for remote connections and reject weaker TLS modes.
+- Validate required database configuration before the API listens. Readiness performs a bounded `SELECT 1` against the application pool and reports only availability; liveness does not access the database. A successful health response is evidence only for that running process and environment.
+- Apply ordered SQL migrations through the backend `db:migrate up` command using the direct migration URL. Treat `down` scripts as destructive schema operations. Test migrations only against a disposable database; production backup, restore, and rollout decisions remain under DEC-003/OPS-001 and require their own approval.
 - Use server-managed sessions in secure, HTTP-only cookies. Store session records in PostgreSQL; do not store authentication tokens or patient data in browser local storage.
 - Store money as integer paise with currency `INR`; store timestamps as `TIMESTAMPTZ` and display using the hospital's configured time zone (default `Asia/Kolkata`).
 - Use database transactions for operations that must update related records together, including appointment slot reservation, invoice/payment recording, and stock movements.
