@@ -82,7 +82,7 @@ These cards track implementation work and its verification. Do not treat a task 
 
 ### DB-003 — Configure and verify Neon PostgreSQL connections
 
-- **Status:** In progress. On 2026-12-01 a read-only connection to the configured Neon endpoint succeeded (database `neondb`, PostgreSQL 18.7); `SELECT 1` and API readiness passed. The expected migration/schema tables were absent, and no migration was run. On 2026-12-02, automated connection/readiness tests and the frontend build passed; disposable-database migration execution remains pending because `HIMS_TEST_DATABASE_URL` is not configured.
+- **Status:** Complete. On 2026-12-02, the migration lifecycle test connected to the explicitly confirmed disposable, non-production test database, applied and rolled back the core identity migration, verified its tables were removed, and confirmed no migration remained applied. The test URL used a direct endpoint with `sslmode=verify-full`; its value is kept out of the repository. The database-enabled full suite (`node --env-file-if-exists=.env --test`) passed (16/16) and `npm run build` passed.
 - **Objective:** Configure the API and migration runner for Neon without changing the `pg` driver, SQL migrations, or schema.
 - **Requirements addressed:** Encrypted database connections, safe environment configuration, reliable health checks, controlled migrations.
 - **Dependencies:** `FOUND-002`, `DB-001`, and ADR-004.
